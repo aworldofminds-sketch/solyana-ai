@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solyana AI</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #0d0a12;
+  color: #ffffff;
+  padding-bottom: 55px;
+}
+
+header {
+  text-align: center;
+  padding: 35px 20px;
+  background: #15101e;
+  border-bottom: 1px solid #50316b;
+}
+
+.logo {
+  color: #f4a6d7;
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  font-weight: normal;
+  color: #d8b4fe;
+  margin: 14px 0 8px;
+}
+
+header p { color: #e8c8df; }
+
+main {
+  max-width: 850px;
+  margin: 60px auto;
+  padding: 42px;
+  background: #191421;
+  border: 1px solid #50316b;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px #00000080;
+}
+
+.tagline {
+  color: #f4a6d7;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h2 {
+  color: #e3c7ff;
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: normal;
+}
+
+.intro {
+  color: #e5dfeb;
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+/* CHAT AREA */
+
+#chat {
+  margin-top: 30px;
+  min-height: 180px;
+  max-height: 450px;
+  overflow-y: auto;
+  padding: 22px;
+  background: #100d16;
+  border: 1px solid #443052;
+  border-radius: 14px;
+  line-height: 1.8;
+}
+
+.ai-message {
+  color: #f4a6d7;
+  margin-bottom: 16px;
+}
+
+.user-message {
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.input-area {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  background: #100d16;
+  color: white;
+  border: 1px solid #755095;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus { border-color: #f4a6d7; }
+
+button {
+  padding: 15px 25px;
+  background: linear-gradient(135deg, #a855f7, #ec82c2);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { filter: brightness(1.15); }
+
+/* SUGGESTED QUESTIONS */
+
+.suggestions {
+  margin-top: 28px;
+  padding: 22px;
+  background: #15101e;
+  border: 1px solid #50316b;
+  border-radius: 14px;
+}
+
+.suggestions h3 {
+  margin: 0 0 8px;
+  color: #d8b4fe;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: normal;
+}
+
+.suggestions p {
+  margin: 0 0 18px;
+  color: #e5dfeb;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.suggestion-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.suggestion-list button {
+  width: 100%;
+  padding: 13px;
+  text-align: left;
+  line-height: 1.5;
+  background: #21182d;
+  border: 1px solid #755095;
+  color: #f4dff0;
+  border-radius: 9px;
+  font-weight: normal;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.suggestion-list button:hover {
+  background: #352143;
+  border-color: #f4a6d7;
+  filter: none;
+  transform: translateY(-2px);
+}
+
+footer {
+  text-align: center;
+  margin-top: 35px;
+  color: #c2a9d4;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* CREATED BY SIGNATURE */
+
+.creator-signature {
+  position: fixed;
+  right: 22px;
+  bottom: 16px;
+  z-index: 1000;
+  color: #e8c8df;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 12px #a855f7;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.creator-signature span {
+  color: #f4a6d7;
+  font-weight: bold;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+  main {
+    margin: 25px 14px;
+    padding: 24px;
+  }
+
+  .input-area { flex-direction: column; }
+
+  header h1 { font-size: 34px; }
+
+  .suggestion-list {
+    grid-template-columns: 1fr;
+  }
+
+  .creator-signature {
+    right: 12px;
+    bottom: 10px;
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">A Personal AI Experience</div>
+  <h1>Solyana AI</h1>
+  <p>Discover the mind behind the ambition.</p>
+</header>
+
+<main>
+  <div class="tagline">Interests · Ideas · Ambitions · Vision</div>
+
+  <h2>Welcome to Solyana's World.</h2>
+
+  <p class="intro">
+    I am Solyana AI, an artificial intelligence profile
+    created to introduce Solyana, her curiosity about
+    technology, her learning ambitions, and her vision
+    for the future.
+    <br><br>
+    What would you like to discover?
+  </p>
+
+  <div id="chat">
+    <p class="ai-message">
+      <strong>Solyana AI</strong><br>
+      Hello! Welcome. I'm here to help you discover more about Solyana.
+      Ask me about her interests, ideas, ambitions and vision for the future.
+    </p>
+  </div>
+
+  <div class="input-area">
+    <input
+      id="question"
+      type="text"
+      placeholder="Ask me something..."
+    >
+    <button onclick="sendQuestion()">Send</button>
+  </div>
+
+  <!-- SUGGESTED QUESTIONS: NOW BELOW THE TEXT BOX -->
+
+  <div class="suggestions">
+    <h3>Explore These Questions</h3>
+    <p>Choose a question to discover more about Solyana.</p>
+
+    <div class="suggestion-list">
+      <button onclick="askSuggestion('Who is Solyana?')">
+        Who is Solyana?
+      </button>
+
+      <button onclick="askSuggestion('What are her biggest interests?')">
+        What are her biggest interests?
+      </button>
+
+      <button onclick="askSuggestion('Why is she interested in artificial intelligence?')">
+        Why is she interested in artificial intelligence?
+      </button>
+
+      <button onclick="askSuggestion('What kind of AI technology does she dream of creating?')">
+        What kind of AI technology does she dream of creating?
+      </button>
+
+      <button onclick="askSuggestion('Why does she want to attend AddisCoder?')">
+        Why does she want to attend AddisCoder?
+      </button>
+
+      <button onclick="askSuggestion('What is her vision for Ethiopia?')">
+        What is her vision for Ethiopia?
+      </button>
+
+      <button onclick="askSuggestion('Why does she love mathematics?')">
+        Why does she love mathematics?
+      </button>
+
+      <button onclick="askSuggestion('What does UNDERSTAND FIRST, MEMORIZE LATER mean?')">
+        What does UNDERSTAND FIRST, MEMORIZE LATER mean?
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    AN AI PROFILE CREATED BY SOLYANA · NOT SOLYANA HERSELF
+  </footer>
+</main>
+
+<div class="creator-signature">
+  created by <span>soliana</span>
+</div>
+
+<script>
+
+// ==========================================
+// 1. APPROVED KNOWLEDGE ABOUT SOLYANA
+// ==========================================
+
+const knowledge = [
+
+{
+topic: "AI VIDEO GENERATION",
+keywords: [
+"ai video generation",
+"video generation technology",
+"ai video generator",
+"her own video generator",
+"ai animation technology",
+"animation with artificial intelligence",
+"turn stories into videos",
+"turn ideas into videos",
+"what does solyana imagine creating with ai",
+"what does she imagine creating with ai",
+"what does she want to create with ai",
+"what is her dream ai project",
+"what kind of ai tool does she dream of",
+"what does she want to invent using ai",
+"what does she want to build using artificial intelligence",
+"what is her vision for ai filmmaking"
+],
+answer: "Solyana dreams of developing her own AI-powered video-generation and animation technology. She imagines a system that could help people transform stories, characters, creative instructions and ideas into videos or animations. She recognizes that traditional animation software such as Blender can involve considerable time, effort and technical steps. She believes AI could offer another approach that makes creative production easier and more accessible. She does not simply want to use an existing generator; she wants to understand and eventually develop the technology behind one. This is a future ambition, not an accomplishment she has already achieved."
+},
+
+{
+topic: "MATHEMATICS",
+keywords: [
+"mathematics", "math", "maths",
+"meaning of mathematics", "math and life",
+"mathematics and life", "mathematical problem solving",
+"different mathematical methods", "alternative solutions",
+"learning from mistakes in mathematics",
+"why does she love mathematics",
+"why does she love math",
+"why does solyana love mathematics",
+"why does solyana love math",
+"why does she like math",
+"what does she find interesting about mathematics",
+"how does she connect mathematics with life",
+"what does math teach her about life",
+"only one way to solve a problem",
+"one way to solve a problem",
+"different ways to solve a problem",
+"different ways of solving problems",
+"another way to solve a problem",
+"another method to solve a problem",
+"only one solution",
+"more than one solution",
+"different methods",
+"another approach",
+"one approach does not work",
+"when one method does not work",
+"when one approach does not work",
+"trying another method",
+"multiple ways to solve",
+"multiple solutions to a problem"
+],
+answer: "Solyana loves mathematics (also called math) not simply because of numbers, calculations, or finding correct answers, but because of what mathematics teaches about thinking and life. To her, mathematics is more than a subject to study. It is a way of understanding how to approach challenges. A problem does not always have only one method of solution. Sometimes there are different ways to reach the same answer. One approach may not work, mistakes may happen, and a person may need to go back, understand what went wrong, and try another method. She sees a meaningful connection between this process and life itself. In life, just as in mathematics, not every path works the first time. A difficulty does not automatically mean there is no solution. Sometimes we need to think differently, explore another direction, learn from mistakes, and keep searching for a better way forward. This is one of the reasons mathematics fascinates her: it develops patience, logical thinking, problem-solving, and the ability to look at a challenge from different perspectives. She does not want to memorize formulas and methods without understanding them. She wants to know why something works, how the solution is reached, and whether another approach is possible. Her learning philosophy expresses this clearly: UNDERSTAND FIRST, MEMORIZE LATER. For Solyana, mathematics is not only about finding answers to problems on paper. It also represents a way of thinking that can be applied to challenges beyond the classroom and to life itself."
+},
+
+{
+topic: "GENERAL AI",
+keywords: [
+"artificial intelligence", "ai", "interest in ai",
+"ai applications", "ai systems", "ai technology",
+"ai tools", "ai experiments", "ai prompts",
+"ai limitations", "why does she like ai",
+"why is she interested in ai",
+"why does she compare ai tools"
+],
+answer: "Artificial intelligence is one of the areas of technology that excites Solyana most. She enjoys exploring AI tools, testing their features, experimenting with prompts, comparing results and discovering their strengths and limitations. However, she is interested in more than the results these tools produce. She wants to understand how AI systems work and how they are developed. Her ambition is to gain the knowledge needed to create her own AI-powered applications and tools rather than depending entirely on technology created by others."
+},
+
+{
+topic: "WHO IS SOLYANA",
+keywords: [
+"who is solyana", "about solyana", "introduce solyana",
+"what kind of person is solyana", "what makes solyana curious",
+"what does solyana want to become", "what attracts her attention",
+"what are her biggest interests", "what are solyana interests",
+"what is she interested in"
+],
+answer: "Solyana is a curious student from Axum, Ethiopia. She is interested in mathematics, computers, technology, artificial intelligence, software development and creative innovation. She enjoys discovering how things work and imagining what could become possible if she developed the knowledge and skills to create technology herself. She is still learning, but she hopes to turn her curiosity into practical skills, meaningful creations and useful contributions."
+},
+
+{
+topic: "COMPUTERS",
+keywords: [
+"computers", "computer technology", "computer science",
+"computer programs", "computer applications",
+"behind an application", "behind the interface",
+"technology user", "technology creator",
+"why does she love computers",
+"what fascinates her about computers"
+],
+answer: "Computers are one of Solyana's strongest interests. She is fascinated by what people can create through computers and software. When she discovers an application, she naturally wants to explore its buttons, functions, features and possibilities. She also wonders how it works behind the interface, what programming makes it possible, what problems it can solve and how it could be improved. She does not want to remain only a technology user. She wants to understand technology and eventually create it."
+},
+
+{
+topic: "SOFTWARE DEVELOPMENT",
+keywords: [
+"software development", "application development",
+"develop applications", "create applications",
+"build software", "how apps are made",
+"product development", "software testing",
+"debugging", "find errors in programs",
+"improve applications", "turn an idea into software"
+],
+answer: "Solyana is interested in software because it allows people to create useful tools that others can use. She is curious about how applications are designed, how their features work and how different systems communicate. She enjoys exploring functions, testing different approaches, checking results and discovering what could be improved. She is interested in the complete process of turning an idea into a working product: understanding the problem, choosing the technology, designing the product, developing it, testing it and improving it. These are areas she wants to develop further."
+},
+
+{
+topic: "CREATIVE SOFTWARE",
+keywords: [
+"blender", "canva", "capcut",
+"software she has explored", "applications she has used",
+"what tools has she explored", "creative software experience"
+],
+answer: "Solyana has explored creative software such as Blender for 3D exploration, Canva for digital design and CapCut for video editing. She has also explored AI tools, storytelling, filmmaking and ideas for websites and digital products. These experiences are part of her exploration and learning, rather than evidence of professional expertise. She wants to develop stronger technical abilities through further learning and practice."
+},
+
+{
+topic: "ANIMATION AND FILMMAKING",
+keywords: [
+"animation", "filmmaking", "storytelling",
+"creative technology", "3d animation",
+"character creation", "digital environments",
+"visual design", "why does she like animation",
+"creativity and computer science"
+],
+answer: "Solyana has a strong interest in animation, filmmaking, storytelling, music, visual design and digital creation. Animation especially interests her because it can transform imagined worlds, characters and stories into visual experiences. She wants to understand how computers make these experiences possible and how artificial intelligence could create new opportunities for animation and filmmaking. Her creative interests connect closely with her ambitions in programming, software development and AI."
+},
+
+{
+topic: "USEFUL TECHNOLOGY",
+keywords: [
+"technology makes life easier", "everyday technology",
+"practical technology", "real world problems",
+"technology for society", "technology across industries",
+"what problems can technology solve"
+],
+answer: "Solyana believes technology should have a real purpose beyond simply looking impressive or providing entertainment. She is interested in how software, computers and intelligent systems can reduce complicated work, improve communication, support education, help businesses, assist research and make useful services more accessible. She wants to explore technology that is practical, meaningful and helpful to people in different areas of life."
+},
+
+{
+topic: "ADDISCODER",
+keywords: [
+"addiscoder", "attend addiscoder",
+"what does she want to learn at addiscoder",
+"why is addiscoder important",
+"what does addiscoder mean to her",
+"programming foundations", "computational thinking",
+"algorithms", "learn from instructors",
+"learn from other students"
+],
+answer: "Solyana is strongly interested in attending AddisCoder because she genuinely wants to learn computer science, programming and mathematical problem-solving. She wants to understand programming foundations, computational thinking, algorithms, software development, testing and debugging. She also wants to discover how mathematics connects with computer science, build real projects, develop foundations for understanding AI and learn from instructors and other students. She sees AddisCoder as an opportunity to strengthen her foundations and move from imagining what technology could do toward learning how to create it. Her interest in attending must not be confused with confirmed admission or attendance."
+},
+
+{
+topic: "PROGRAMMING",
+keywords: [
+"programming", "programming languages",
+"how computers process instructions", "how code works",
+"write code", "learn to code",
+"break problems into smaller parts",
+"algorithm", "efficient solutions",
+"debugging skills", "computer science foundations"
+],
+answer: "Solyana wants to understand how programming works, how instructions are written and how computers process them. She also wants to develop computational thinking: breaking complicated problems into smaller parts, recognizing patterns, organizing information and creating logical approaches. She is interested in algorithms, different levels of solution efficiency, debugging and building real projects. These foundations could help her work toward software development and her future AI ambitions. She is still developing her programming knowledge."
+},
+
+{
+topic: "ETHIOPIA",
+keywords: [
+"ethiopia", "ethiopian", "ethiopians",
+"future of ethiopia", "technology in ethiopia",
+"ethiopian innovation", "ethiopia internationally recognized",
+"technology across the country", "young ethiopian innovators",
+"technology and agriculture", "technology and healthcare",
+"technology and education", "her vision for her country"
+],
+answer: "Solyana dreams of Ethiopia becoming internationally recognized not only for its history and culture, but also for technology, innovation, creativity and knowledge. She hopes technological opportunities will reach communities across the country and support areas such as education, healthcare, agriculture, business, transportation, industry and scientific research. She wants young Ethiopians to have opportunities to develop ideas, build useful products and contribute to the world. She hopes Ethiopia will be known for what its people create, discover and develop."
+},
+
+{
+topic: "CONNECTED INTERESTS",
+keywords: [
+"how are her interests connected",
+"connection between mathematics and ai",
+"math programming and ai",
+"mathematics and programming",
+"creativity and artificial intelligence",
+"ai and filmmaking", "ai and storytelling",
+"addiscoder and her ambitions",
+"what connects all her interests", "bigger purpose"
+],
+answer: "Several interests connect Solyana's ambitions. Mathematics develops logical thinking and problem-solving. Programming and computer science can help her turn ideas into working software. Artificial intelligence offers possibilities for developing intelligent tools, while animation, storytelling and filmmaking connect technology with creativity. AddisCoder represents an opportunity to strengthen some of the foundations she wants to learn. Together, these interests connect to her wider ambition: creating useful technology, bringing imagination to life and contributing to technological progress in Ethiopia."
+},
+
+{
+topic: "PERSONAL APPROACH",
+keywords: [
+"how does she learn", "how does she approach challenges",
+"her qualities", "what motivates her", "curiosity",
+"independent thinking", "learning from mistakes",
+"persistence", "experimentation",
+"problem solving approach", "understanding deeply"
+],
+answer: "Solyana's approach to learning is connected by curiosity, exploration, problem-solving, creativity, experimentation, persistence and independent thinking. She likes investigating how things work, trying different approaches, comparing results and learning from mistakes. When something does not work, she wants to understand why and consider another direction. She values deep understanding rather than simply memorizing information or repeating an answer."
+},
+
+{
+topic: "EXPERIENCE AND AMBITIONS",
+keywords: [
+"what skills does she have", "what can she do now",
+"her current skills", "her experience",
+"professional experience", "her achievements",
+"what has she already developed", "what does she want to learn",
+"future ambitions", "what does she hope to achieve",
+"has she created her own ai", "has she developed an ai system",
+"has she built an ai video generator"
+],
+answer: "Solyana is still learning and developing her technical abilities. She has explored mathematics, computers, AI tools, prompt experimentation, Blender, Canva, CapCut, storytelling, filmmaking and creative projects. She wants to develop programming, computer science, computational thinking, algorithms, software development, debugging, AI development and digital production skills. Her ambitions include developing software, creating AI-powered tools and eventually building her own AI video-generation technology. These are future goals, not achievements she is claiming to have already completed."
+}
+
+];
+
+
+// ==========================================
+// 2. NORMALIZE DIFFERENT WAYS OF WRITING
+// ==========================================
+
+function normalize(text) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+
+// ==========================================
+// 3. CONVERSATION RESPONSES
+// ==========================================
+
+function conversationAnswer(question) {
+  const q = normalize(question);
+
+  if (
+    /^(hi|hello|hey|greetings|howdy)$/.test(q) ||
+    /^(good morning|good afternoon|good evening)$/.test(q)
+  ) {
+    return "Hello! Welcome to Solyana AI. I'm here to help you discover Solyana's interests, ideas, ambitions and vision. What would you like to know?";
+  }
+
+  if (
+    q.includes("who are you") ||
+    q.includes("what are you") ||
+    q.includes("introduce yourself") ||
+    q.includes("what is solyana ai") ||
+    q.includes("are you solyana")
+  ) {
+    return "I'm Solyana AI, an interactive AI profile created by Solyana. I'm not Solyana herself. My purpose is to help visitors learn about her interests, curiosity, ambitions, learning goals and vision for the future using information she has approved.";
+  }
+
+  if (
+    q.includes("what can you do") ||
+    q.includes("what can you help") ||
+    q.includes("what can i ask") ||
+    q.includes("how can you help") ||
+    q.includes("what do you know about solyana") ||
+    q === "help"
+  ) {
+    return "I can help you discover Solyana's interests in computers, mathematics, artificial intelligence, programming, software development, animation and creative technology. I can also explain her AddisCoder learning goals, her dream of developing AI video-generation technology and her vision for Ethiopia. I use approved profile information and do not invent personal details.";
+  }
+
+  if (
+    q === "how are you" ||
+    q === "how are you doing" ||
+    q === "how is it going"
+  ) {
+    return "I'm working well and ready to help! What would you like to discover about Solyana?";
+  }
+
+  if (
+    q.includes("thank you") ||
+    q === "thanks" ||
+    q === "thanks a lot"
+  ) {
+    return "You're very welcome! I'm glad I could help. Feel free to ask me more about Solyana.";
+  }
+
+  if (
+    q === "bye" ||
+    q === "goodbye" ||
+    q === "see you" ||
+    q === "see you later"
+  ) {
+    return "Goodbye! Thank you for visiting Solyana AI. Have a wonderful day!";
+  }
+
+  if (
+    q.includes("who created you") ||
+    q.includes("who made you") ||
+    q.includes("who built you") ||
+    q.includes("who is your creator")
+  ) {
+    return "I was created by Solyana as a personal AI profile to introduce her interests, curiosity, learning goals and ambitions. I am a chatbot, not Solyana herself.";
+  }
+
+  return null;
+}
+
+
+// ==========================================
+// 4. RECOGNIZE RELATED WORDS AND CONCEPTS
+// ==========================================
+
+const concepts = {
+  creation: [
+    "create", "creating", "created", "make", "making",
+    "build", "building", "built", "develop", "developing",
+    "invent", "inventing", "design", "designing",
+    "produce", "producing", "construct", "creator"
+  ],
+
+  ai: [
+    "ai", "artificial intelligence", "intelligent technology",
+    "intelligent systems", "machine intelligence"
+  ],
+
+  video: [
+    "video", "videos", "movie", "movies", "film", "films",
+    "filmmaking", "cinematic", "visual stories"
+  ],
+
+  animation: [
+    "animation", "animations", "animated", "animating",
+    "cartoon", "cartoons", "3d animation"
+  ],
+
+  creative: [
+    "story", "stories", "storytelling", "character",
+    "characters", "imagination", "creative ideas",
+    "creative instructions", "visual creation"
+  ],
+
+  ambition: [
+    "dream", "dreams", "ambition", "ambitions",
+    "vision", "future goal", "hope", "aspiration"
+  ],
+
+  mathematics: [
+    "math", "maths", "mathematics", "mathematical",
+    "calculations", "problem solving", "equations"
+  ],
+
+  programming: [
+    "programming", "coding", "code", "algorithms",
+    "computer science", "software development"
+  ],
+
+  computers: [
+    "computer", "computers", "computing",
+    "computer technology", "computer science"
+  ],
+
+  software: [
+    "software", "application", "applications",
+    "app", "apps", "digital tools", "programs"
+  ],
+
+  learning: [
+    "learn", "learning", "study", "studying",
+    "understand", "knowledge", "education"
+  ],
+
+  ethiopia: [
+    "ethiopia", "ethiopian", "ethiopians",
+    "country", "nation"
+  ],
+
+  addiscoder: [
+    "addiscoder", "computer science program",
+    "programming program"
+  ]
+};
+
+
+// ==========================================
+// 5. CHECK WHETHER A QUESTION CONTAINS A CONCEPT
+// ==========================================
+
+function hasConcept(question, group) {
+  return concepts[group].some(term => {
+    const t = normalize(term);
+
+    if (t.includes(" ")) {
+      return question.includes(t);
+    }
+
+    return question.split(" ").includes(t);
+  });
+}
+
+
+// ==========================================
+// 6. SPECIFIC UNDERSTAND FIRST, MEMORIZE LATER
+// ==========================================
+
+function isUnderstandFirstQuestion(q) {
+
+  const phrases = [
+    "what does understand first memorize later mean",
+    "what does understand first memorize later mean to solyana",
+    "what does understand first memorize later mean for solyana",
+    "what does understand first memorize later mean to her",
+    "what is understand first memorize later",
+    "explain understand first memorize later",
+    "explain her learning philosophy",
+    "what does her learning philosophy mean",
+    "what does this philosophy mean to solyana",
+    "why does she say understand first memorize later",
+    "why does solyana say understand first memorize later",
+    "what does understand before memorizing mean",
+    "why understand before memorizing",
+    "understanding before memorization",
+    "meaning of understand first memorize later"
+  ];
+
+  return phrases.some(phrase => q.includes(phrase));
+}
+
+
+function understandFirstAnswer() {
+  return "For Solyana, \"UNDERSTAND FIRST, MEMORIZE LATER\" means that real learning begins with understanding, not simply remembering information. She believes that learning something is not just about memorizing a formula, repeating a definition, or remembering the steps to reach an answer. It is about discovering why something works, how it works, and where the knowledge comes from. For example, when studying mathematics, she does not want to memorize a formula without understanding its meaning. She wants to know why the formula works, how it was developed, and how it can be applied to solve different problems. She believes understanding gives knowledge a stronger foundation. When someone truly understands an idea, they can explain it in their own words, apply it in different situations, recognize mistakes, and find alternative solutions when necessary. To Solyana, memorization can help, but it should come after understanding. Memorizing without understanding may help someone remember an answer temporarily, but understanding helps them think independently and use what they have learned. This philosophy also reflects how she sees life: instead of simply accepting information, she wants to question, explore, discover connections, and understand things deeply. For Solyana, education is not about collecting answers. It is about developing the ability to think, understand, and discover answers independently.";
+}
+
+
+// ==========================================
+// 7. RECOGNIZE QUESTIONS ABOUT DIFFICULT LEARNING
+// ==========================================
+
+function isLearningApproachQuestion(q) {
+
+  const phrases = [
+    "how does solyana approach learning",
+    "how does solyana approach learning something difficult",
+    "how does solyana learn difficult things",
+    "how does she approach learning",
+    "how does she approach difficult learning",
+    "how does she learn difficult things",
+    "how does she handle difficult learning",
+    "how does she deal with difficult subjects",
+    "how does she handle challenges while learning",
+    "what does she do when learning is difficult",
+    "what does she do when something is difficult",
+    "how does she learn something difficult",
+    "how does she approach something difficult",
+    "how does she handle a difficult subject",
+    "how does she handle a challenge",
+    "what is her approach to learning",
+    "what is her learning philosophy",
+    "how does she think about learning",
+    "how does she study difficult topics",
+    "how does she deal with mistakes when learning",
+    "how does she learn from mistakes",
+    "how does she approach challenges in learning"
+  ];
+
+  return phrases.some(phrase => q.includes(phrase));
+}
+
+
+// ==========================================
+// 8. RECOGNIZE MATHEMATICS QUESTIONS
+// ==========================================
+
+function isMathematicsQuestion(q) {
+
+  if (hasConcept(q, "mathematics")) {
+    return true;
+  }
+
+  const solutionPhrases = [
+    "only one way",
+    "one way to solve",
+    "different ways to solve",
+    "different ways of solving",
+    "another way to solve",
+    "another method to solve",
+    "only one solution",
+    "more than one solution",
+    "different methods",
+    "another approach",
+    "one approach does not work",
+    "one approach doesnt work",
+    "when one method does not work",
+    "when one method doesnt work",
+    "when one approach does not work",
+    "when one approach doesnt work",
+    "trying another method",
+    "multiple ways to solve",
+    "multiple solutions to a problem",
+    "different paths to a solution",
+    "same answer in different ways",
+    "same result using different methods"
+  ];
+
+  if (solutionPhrases.some(phrase => q.includes(phrase))) {
+    return true;
+  }
+
+  const problemWords = [
+    "problem", "problems", "solution", "solutions",
+    "method", "methods", "approach", "approaches",
+    "solve", "solving"
+  ];
+
+  const lifeWords = [
+    "life", "mistakes", "different ways",
+    "another way", "another method", "another approach"
+  ];
+
+  const hasProblemWord = problemWords.some(word =>
+    q.split(" ").includes(word)
+  );
+
+  const hasLifeWord = lifeWords.some(word =>
+    q.includes(word)
+  );
+
+  return hasProblemWord && hasLifeWord;
+}
+
+
+// ==========================================
+// 9. RECOGNIZE TECHNOLOGY CREATION QUESTIONS
+// ==========================================
+
+function isTechnologyCreationQuestion(q) {
+
+  const technologyWords = [
+    "technology", "technologies",
+    "computer", "computers",
+    "software", "application", "applications",
+    "app", "apps", "digital tools",
+    "computer programs", "technology products"
+  ];
+
+  const creationWords = [
+    "create", "creating", "created",
+    "make", "making", "build", "building",
+    "develop", "developing", "invent", "inventing",
+    "creator", "creators", "developer", "developers"
+  ];
+
+  const usageWords = [
+    "use", "using", "user", "users",
+    "consume", "consuming"
+  ];
+
+  const hasTechnology = technologyWords.some(word =>
+    q.includes(word)
+  );
+
+  const hasCreation = creationWords.some(word =>
+    q.split(" ").includes(word)
+  );
+
+  const hasUsage = usageWords.some(word =>
+    q.split(" ").includes(word)
+  );
+
+  const comparisonPhrases = [
+    "rather than just using",
+    "rather than only using",
+    "instead of just using",
+    "instead of only using",
+    "not just a user",
+    "not only a user",
+    "more than a user",
+    "use or create",
+    "using or creating",
+    "use technology or create",
+    "only use technology",
+    "simply use technology",
+    "just use technology",
+    "create technology herself",
+    "build technology herself",
+    "develop technology herself",
+    "become a technology creator",
+    "technology user or creator"
+  ];
+
+  const hasComparison = comparisonPhrases.some(phrase =>
+    q.includes(phrase)
+  );
+
+  if (hasTechnology && hasCreation) {
+    return true;
+  }
+
+  if (hasTechnology && hasUsage && hasComparison) {
+    return true;
+  }
+
+  if (
+    q.includes("from using technology to creating") ||
+    q.includes("from technology user to creator") ||
+    q.includes("from user to creator") ||
+    q.includes("not remain only a technology user") ||
+    q.includes("not remain just a technology user")
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+
+// ==========================================
+// 10. SMARTER QUESTION MATCHING
+// ==========================================
+
+function findAnswer(question) {
+
+  const q = normalize(question);
+
+  const conversation = conversationAnswer(q);
+
+  if (conversation) {
+    return conversation;
+  }
+
+  // First: the exact learning philosophy question.
+
+  if (isUnderstandFirstQuestion(q)) {
+    return understandFirstAnswer();
+  }
+
+  // Second: questions about how she approaches learning.
+
+  if (isLearningApproachQuestion(q)) {
+    return knowledge.find(item =>
+      item.topic === "PERSONAL APPROACH"
+    ).answer;
+  }
+
+  const isCreating = hasConcept(q, "creation");
+  const isAI = hasConcept(q, "ai");
+  const isVideo = hasConcept(q, "video");
+  const isAnimation = hasConcept(q, "animation");
+  const isCreative = hasConcept(q, "creative");
+  const isAmbition = hasConcept(q, "ambition");
+
+  // Specific AI video and animation questions.
+
+  if (
+    isAI &&
+    (
+      isVideo ||
+      isAnimation ||
+      (isCreating && isCreative) ||
+      (isAmbition && isCreative)
+    )
+  ) {
+    return knowledge.find(item =>
+      item.topic === "AI VIDEO GENERATION"
+    ).answer;
+  }
+
+  // Questions about imagining or creating something with AI.
+
+  if (
+    isAI &&
+    isCreating &&
+    (
+      q.includes("imagine") ||
+      q.includes("dream") ||
+      q.includes("want") ||
+      q.includes("wish") ||
+      q.includes("hope") ||
+      q.includes("future")
+    )
+  ) {
+    return knowledge.find(item =>
+      item.topic === "AI VIDEO GENERATION"
+    ).answer;
+  }
+
+  // Technology creation versus technology use.
+
+  if (isTechnologyCreationQuestion(q)) {
+    return knowledge.find(item =>
+      item.topic === "COMPUTERS"
+    ).answer;
+  }
+
+  // Mathematics questions.
+
+  if (isMathematicsQuestion(q)) {
+    return knowledge.find(item =>
+      item.topic === "MATHEMATICS"
+    ).answer;
+  }
+
+  // Search the remaining approved knowledge.
+
+  let bestMatch = null;
+  let bestScore = 0;
+
+  for (const item of knowledge) {
+
+    let score = 0;
+
+    for (const keyword of item.keywords) {
+
+      const key = normalize(keyword);
+
+      if (key.includes(" ")) {
+        if (q.includes(key)) {
+          score += 7 + key.split(" ").length;
+        }
+      } else if (q.split(" ").includes(key)) {
+        score += 1;
+      }
+    }
+
+    if (item.topic === "MATHEMATICS") {
+      if (hasConcept(q, "mathematics")) score += 5;
+      if (hasConcept(q, "learning")) score += 1;
+    }
+
+    if (item.topic === "GENERAL AI") {
+      if (isAI) score += 5;
+      if (q.includes("tools")) score += 2;
+      if (q.includes("prompts")) score += 2;
+    }
+
+    if (item.topic === "AI VIDEO GENERATION") {
+      if (isAI) score += 3;
+      if (isCreating) score += 2;
+      if (isVideo) score += 5;
+      if (isAnimation) score += 5;
+      if (isCreative) score += 2;
+      if (isAmbition) score += 2;
+    }
+
+    if (item.topic === "PROGRAMMING") {
+      if (hasConcept(q, "programming")) score += 5;
+      if (hasConcept(q, "learning")) score += 1;
+    }
+
+    if (item.topic === "COMPUTERS") {
+      if (hasConcept(q, "computers")) score += 5;
+    }
+
+    if (item.topic === "SOFTWARE DEVELOPMENT") {
+      if (hasConcept(q, "software")) score += 5;
+      if (isCreating) score += 1;
+    }
+
+    if (item.topic === "ADDISCODER") {
+      if (hasConcept(q, "addiscoder")) score += 8;
+    }
+
+    if (item.topic === "ETHIOPIA") {
+      if (hasConcept(q, "ethiopia")) score += 5;
+    }
+
+    if (item.topic === "ANIMATION AND FILMMAKING") {
+      if (isAnimation) score += 4;
+      if (isVideo) score += 2;
+      if (isCreative) score += 2;
+    }
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestMatch = item;
+    }
+  }
+
+  if (bestMatch && bestScore >= 3) {
+    return bestMatch.answer;
+  }
+
+  return "I don't have enough approved information to answer that accurately yet. You can ask me about Solyana's interests, computers, mathematics, artificial intelligence, software development, animation, AddisCoder or her vision for Ethiopia.";
+}
+
+
+// ==========================================
+// 11. PROTECT DISPLAYED TEXT
+// ==========================================
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, function(character) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[character];
+  });
+}
+
+
+// ==========================================
+// 12. SEND QUESTIONS AND DISPLAY ANSWERS
+// ==========================================
+
+function sendQuestion() {
+
+  const input = document.getElementById("question");
+  const chat = document.getElementById("chat");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  const answer = findAnswer(question);
+
+  chat.innerHTML +=
+    '<p class="user-message"><strong>You</strong><br>' +
+    escapeHTML(question) +
+    '</p>';
+
+  chat.innerHTML +=
+    '<p class="ai-message"><strong>Solyana AI</strong><br>' +
+    escapeHTML(answer) +
+    '</p>';
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+
+
+// ==========================================
+// 13. CLICKABLE SUGGESTED QUESTIONS
+// ==========================================
+
+function askSuggestion(question) {
+  const input = document.getElementById("question");
+
+  input.value = question;
+  sendQuestion();
+}
+
+
+// ==========================================
+// 14. SEND WITH THE ENTER KEY
+// ==========================================
+
+document.getElementById("question").addEventListener(
+  "keydown",
+  function(event) {
+    if (event.key === "Enter") {
+      sendQuestion();
+    }
+  }
+);
+
+</script>
+
+</body>
+</html>
